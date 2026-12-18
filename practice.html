@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn basic financial safety with fictional examples and a private, interactive practice quiz." />
+  <title>Study & Practice — Dedtpe</title>
+  <link rel="stylesheet" href="practice.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Dedtpe home">Dedtpe<span>.</span></a>
+    <a class="back-link" href="index.html">Home <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <p class="eyebrow">Finance learning / 01</p>
+    <h1>Study &amp;<br><em>practice.</em></h1>
+    <p class="intro">Explore a made-up transaction and learn how to keep sensitive financial details safe.</p>
+
+    <aside class="safety-notice" aria-label="Important safety notice">
+      <strong>Practice only — never enter real financial information.</strong>
+      All details below are fictional examples. We do not ask for or collect real account numbers, passwords, PINs, transaction codes, or wallet details.
+    </aside>
+
+    <section class="sample" aria-labelledby="sample-title">
+      <div class="section-heading">
+        <p class="eyebrow">Fictional example</p>
+        <h2 id="sample-title">A sample transaction</h2>
+      </div>
+      <dl class="sample-list">
+        <div><dt>Program</dt><dd><code>18420573</code><span>Demo number</span></dd></div>
+        <div><dt>TransCode</dt><dd><code>TRAIN-0426</code><span>Not a real code</span></dd></div>
+        <div><dt>eWallet</dt><dd><code>73018426</code><span>Demo ID · 8 digits</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="lesson" aria-labelledby="lesson-title">
+      <p class="eyebrow">Quick practice</p>
+      <h2 id="lesson-title">Someone asks you to email them a transaction code to release money. What’s the safest next step?</h2>
+      <div class="answers" role="group" aria-label="Choose the safest next step">
+        <button type="button" data-correct="true">Don’t share it. Check with your provider using its official app or website.</button>
+        <button type="button" data-correct="false">Send it if the message uses the provider’s name.</button>
+        <button type="button" data-correct="false">Post it publicly so others can confirm it.</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>This learning demo uses fictional examples only. It does not submit, store, or transmit your answers.</p>
+  </footer>
+
+  <script>
+    const answers = document.querySelectorAll('.answers button');
+    const feedback = document.querySelector('#feedback');
+
+    answers.forEach((answer) => {
+      answer.addEventListener('click', () => {
+        answers.forEach((option) => option.setAttribute('aria-pressed', String(option === answer)));
+        feedback.textContent = answer.dataset.correct === 'true'
+          ? 'Correct. Keep codes private and contact your provider through a channel you verified independently.'
+          : 'Not quite. Treat transaction codes as private and verify requests directly with your provider.';
+        feedback.classList.toggle('is-correct', answer.dataset.correct === 'true');
+      });
+    });
+  </script>
+</body>
+</html>
